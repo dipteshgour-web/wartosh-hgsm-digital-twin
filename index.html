@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Wartosh HGSM Digital Twin</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/src/styles.css">
+</head>
+<body class="t2">
+<div id="v"></div><div id="hint">Click ground: fly and drop. WASD: fly. E: drop. F: theatre.</div>
+<header><b>WARTOSH HGSM // LIVE HIL FIELD TEST</b><button data-t="1">Field Ops &amp; Physics</button><button data-t="2" class="on">DSP &amp; Edge CNN</button><button data-t="3">Core Problem Thesis</button><button data-t="4">7-Day &amp; TRL-4→6</button><span id="st">No pod coupled</span><button id="fire">Trigger Impulse</button><button id="au" class="on">Audio: ON</button><button id="th">Theatre [F]</button></header>
+<div id="side"><section class="tab" id="t1"><h2>Flight</h2><div><button id="auto">Auto grid survey</button><button id="reset">Reset pods</button></div>
+<div><button data-c="follow">Drone follow cam</button><button data-c="cut" class="on">Subsurface cutaway cam</button><button data-c="top">Top-down survey map</button></div>
+<h2>Anomaly zone (14–18 m)</h2><select id="an"><option value="water">Water-filled fracture</option><option value="air">Air-filled fracture</option><option value="brine">Porous Brine Horizon (Acoustic Trap)</option><option value="none">Intact bedrock</option></select><small>Porous fluid-zone screen. Not a lithium assay.</small>
+<h2>Sensor and signal</h2>
+<button id="air">Airborne mic</button><button id="pzt" class="on">Ground-coupled PZT-4 node</button>
+<button id="rot">Rotor self-noise (4320 RPM)</button><button id="den">QAWS wavelet denoiser</button>
+<h2>Substrate calibration mode</h2><select id="cal"><option value="0">Steel/Metal</option><option value="1" >Stone/Concrete</option><option value="2">Wood</option><option value="3">Bench tap 3000 Hz</option></select>
+<h2>Telemetry</h2><table id="tm"></table>
+<h2>Pod arrivals (two-way anomaly echo)</h2><table id="pt"></table>
+</section><section class="tab on" id="t2"><h2>Edge INT8 1D-CNN (hgsm_int8_weights.h)</h2><select id="mcu"><option value="106.73">STM32F411 Cortex-M4 (106.73 ms)</option><option value="10">STM32F4 168 MHz seismic CNN (~10 ms target)</option><option value="28.94">ARM Cortex-M7 (28.94 ms)</option></select><div id="cnn"></div>
+<div>305,793 params | 1,194.5 KB FP32 → 298.63 KB INT8 (4.0×) | 26.58 dB SQNR | 300.32 KB Flash</div><small>Hardware Timing Model. Layer animation only, no weights loaded.</small>
+<h2>ESP32 WiFi/BT mesh terminal (optional 868 MHz LoRa backhaul)</h2><pre id="log">ESP32 node-to-gateway mesh. Waiting for shot.
+</pre><small>LoRa backhaul ref: 1.5 km | +35.27 dB fade margin | 2.997 mA | 340.4 h (1S 1200 mAh, 85% usable)</small></section><section class="tab" id="t3"></section><section class="tab" id="t4"></section></div>
+<div id="sw"><canvas id="sc"></canvas><canvas id="fft"></canvas></div>
+<div id="hud"><button id="pz">Pause Survey</button><button id="xr2">X-Ray PCB</button><button id="vx2">GeoSense Voxels</button><button id="th2">Theatre Mode [F]</button></div>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

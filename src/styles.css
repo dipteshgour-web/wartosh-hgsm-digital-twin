@@ -1,0 +1,26 @@
+input[type=range]{width:100%}textarea,input[type=text]{width:100%;background:#03060B;color:inherit;border:1px solid #2C4268;font:inherit}a.go{color:#38BDF8}
+:root{color-scheme:dark}*{box-sizing:border-box}html,body{height:100%;margin:0;overflow:hidden}
+body{background:#070B12;color:#D7E3F4;font:11px/1.5 'JetBrains Mono',ui-monospace,monospace}
+#v{position:fixed;inset:0}#v canvas{display:block}
+header,#side,#sw,#hud{position:fixed;z-index:2;background:rgba(7,11,18,.74);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(120,160,210,.25);border-radius:8px}
+header{top:calc(8px + env(safe-area-inset-top,0px));left:8px;right:8px;display:flex;gap:4px;align-items:center;padding:5px 8px;overflow-x:auto;white-space:nowrap}header button{margin:0}header b{color:#38BDF8;margin-right:6px}#st{margin-left:auto;padding:0 8px}
+#side{top:calc(58px + env(safe-area-inset-top,0px));right:8px;bottom:8px;width:340px;overflow:auto;padding:10px}
+#sw{left:8px;right:8px;bottom:8px;height:250px;display:none;grid-template-columns:minmax(0,1fr) 220px;overflow:hidden}#sw canvas{width:100%;height:100%;display:block;min-width:0;min-height:0}
+body.t2 #sw{display:grid}body.t2 #side{bottom:266px}.tab{display:none}.tab.on{display:block}
+h2{font-size:11px;margin:10px 0 4px;color:#8FA6C8}small{color:#8FA6C8;display:block}
+button,select{font:inherit;background:#0E1626;color:inherit;border:1px solid #2C4268;border-radius:4px;padding:5px 7px;margin:0 3px 4px 0;cursor:pointer}button.on{border-color:#38BDF8;color:#38BDF8}button:disabled{opacity:.45;cursor:default}
+#fire{border-color:#F59E0B;color:#F59E0B;font-weight:700}select{width:100%}table{width:100%;border-collapse:collapse}td{border-bottom:1px solid #1B2A48}td+td{text-align:right}
+#st{color:#34d399;font-weight:700}#st.bad{color:#f87171}#log{height:120px;overflow:auto;background:#03060B;padding:4px;margin:0;font:10px/1.4 inherit;white-space:pre-wrap;word-break:break-all;color:#86efac}
+.l{display:flex;gap:6px}.l i{flex:1;height:8px;margin-top:4px;background:#14203A}.l b{display:block;height:100%;width:0;background:#34d399}
+.card{border:1px solid #2C4268;border-radius:6px;padding:8px;margin-bottom:8px}.card h3{margin:0 0 4px;font-size:12px}.tag{color:#F59E0B;font-size:10px}
+#hint{position:fixed;left:10px;top:60px;color:#111;background:#ffffff88;padding:2px 6px;border-radius:4px;pointer-events:none}
+#hud{display:none;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));padding:6px;white-space:nowrap;max-width:96vw;overflow-x:auto}#hud button{margin:0 2px}
+body.th header,body.th #side,body.th #sw,body.th #hint{display:none}body.th #hud{display:block}
+@media(max-width:720px),(orientation:portrait){#side{top:auto;left:0;right:0;bottom:0;width:auto;height:36vh}body.t2 #side{bottom:20vh;height:16vh}#sw{left:0;right:0;bottom:0;height:20vh;grid-template-columns:minmax(0,1fr) 110px}#hint{display:none}}
+#band{position:fixed;left:8px;bottom:262px;right:356px;z-index:3;display:none}#band button{font-size:10px;background:rgba(7,11,18,.85);text-align:left}body.t2 #band{display:block}body.th #band{display:none}
+.ch{border-left:3px solid #2C4268;padding:1px 8px;margin-bottom:2px}.ch.lit{border-color:#34d399;background:#34d39922}
+@media(max-width:720px),(orientation:portrait){#band{right:8px;bottom:36vh;white-space:nowrap;overflow-x:auto}}
+header{flex-wrap:wrap;overflow:visible;white-space:normal}header b{width:auto}#st{margin-left:0}#side{top:calc(var(--hh,60px) + 16px)}
+#hud{display:flex;flex-wrap:wrap;left:8px;top:calc(var(--hh,60px) + 16px);bottom:auto;transform:none;white-space:normal;max-width:calc(100vw - 16px)}#hud button{margin:2px}#hint{display:none}
+@media(max-width:720px),(orientation:portrait){#side{top:auto}header{font-size:10px}header b{width:100%}header button{padding:3px 5px}}
+@media(max-height:520px) and (orientation:landscape){header{font-size:9px}header button{padding:2px 4px}#side,body.t2 #side{width:280px;bottom:8px}#sw{right:296px;height:34vh;grid-template-columns:minmax(0,1fr) 120px}#band{right:296px;bottom:calc(34vh + 12px);white-space:nowrap;overflow-x:auto}#hud{max-width:calc(100vw - 304px)}}
